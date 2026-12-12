@@ -1,9 +1,9 @@
 [build-system]
-requires = ["uv_build>=0.6.6,<0.7"]
+requires = ["uv_build>=0.12.17,<1.0"]
 build-backend = "uv_build"
 
 [project]
-name = "snekpack_demo"
+name = "snekpack-demo"
 version = "0.0.1-dev"
 description = "Demonstrate the usage of the cookiecutter-snekpack template."
 readme = "README.md"
@@ -20,17 +20,17 @@ classifiers = [
     "Development Status :: 1 - Planning",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Framework :: Pytest",
     "Framework :: tox",
     "Framework :: Sphinx",
     "Natural Language :: English",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3 :: Only",
     "Typing :: Typed",
     # TODO add your topics from the Trove controlled vocabulary (see https://pypi.org/classifiers)
@@ -43,16 +43,15 @@ keywords = [
 
 # License Information.
 # See PEP-639 at https://peps.python.org/pep-0639/#add-license-files-key
-license-files = [
-    "LICENSE",
-]
+license = "MIT"
+license-files = ["LICENSE"]
 
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
-    "more_itertools", # missing from itertools in stdlib
+    "more-itertools", # missing from itertools in stdlib
     "tqdm", # progress bars
     "click",
-    "more_click",
+    "more-click",
     "typing-extensions",
 ]
 
@@ -63,9 +62,9 @@ tests = [
     "coverage[toml]",
 ]
 docs = [
-    "sphinx>=8",
+    "sphinx>=9",
     "sphinx-rtd-theme>=3.0","sphinx-click", 
-    "sphinx_automodapi",
+    "sphinx-automodapi",
     # Include if your project uses Pydantic:
     # "autodoc_pydantic",
     # To include LaTeX comments easily in your docs.
@@ -79,7 +78,7 @@ typing = [
     { include-group = "tests" },
     "mypy",
     "pydantic",
-    # You will probably have to add additional type stubs here, especially if you're using tox-uv
+    # You will probably have to add additional type stubs here
 ]
 docs-lint = [
     { include-group = "docs" },
@@ -94,26 +93,13 @@ doctests = [
     "pygments",
 ]
 pyroma = [
+    "uv-build",
     "pyroma",
     "pygments",
 ]
-# follow https://github.com/astral-sh/uv/issues/6298 for switching to a uv-based version bump workflow
-bump = [
-    "bump-my-version",
-]
-build = [
-    "uv",
-    "uv-build",
-]
-release = [
-    { include-group = "build" },
-    "uv",
-    "keyring",
-]
 
 # see https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#dependencies-optional-dependencies
-# [project.optional-dependencies]
-
+[project.optional-dependencies]
 
 # See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#urls
 # and also https://packaging.python.org/en/latest/specifications/well-known-project-urls/
@@ -125,7 +111,7 @@ Documentation = "https://snekpack_demo.readthedocs.io"
 Funding = "https://github.com/sponsors/cthoyt"
 
 [project.scripts]
-snekpack_demo = "snekpack_demo.cli:main"
+snekpack-demo = "snekpack_demo.cli:main"
 
 [tool.cruft]
 skip = [
@@ -138,6 +124,7 @@ skip = [
 plugins = [
     "pydantic.mypy",
 ]
+ignore_missing_imports = true
 
 # Doc8, see https://doc8.readthedocs.io/en/stable/readme.html#ini-file-usage
 [tool.doc8]
@@ -206,7 +193,6 @@ extend-select = [
 ]
 ignore = [
     "D105", # Missing docstring in magic method
-    "E203", # Black conflicts with the following
 ]
 
 # See https://docs.astral.sh/ruff/settings/#per-file-ignores
@@ -234,6 +220,10 @@ known-first-party = [
 [tool.ruff.format]
 # see https://docs.astral.sh/ruff/settings/#format_docstring-code-format
 docstring-code-format = true
+
+[tool.codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+skip = '.git,.gitignore,.gitattributes,*.svg,docs/build'
 
 [tool.bumpversion]
 current_version = "0.0.1-dev"
@@ -269,8 +259,3 @@ replace = "release = \"{new_version}\""
 filename = "src/snekpack_demo/version.py"
 search = "VERSION = \"{current_version}\""
 replace = "VERSION = \"{new_version}\""
-
-[[tool.bumpversion.files]]
-filename = "CITATION.cff"
-search = "version: {current_version}"
-replace = "version: {new_version}"

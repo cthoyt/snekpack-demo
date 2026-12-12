@@ -11,12 +11,12 @@
 <p align="center">
     <a href="https://github.com/cthoyt/snekpack-demo/actions/workflows/tests.yml">
         <img alt="Tests" src="https://github.com/cthoyt/snekpack-demo/actions/workflows/tests.yml/badge.svg" /></a>
-    <a href="https://pypi.org/project/snekpack_demo">
-        <img alt="PyPI" src="https://img.shields.io/pypi/v/snekpack_demo" /></a>
-    <a href="https://pypi.org/project/snekpack_demo">
-        <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/snekpack_demo" /></a>
+    <a href="https://pypi.org/project/snekpack-demo">
+        <img alt="PyPI" src="https://img.shields.io/pypi/v/snekpack-demo" /></a>
+    <a href="https://pypi.org/project/snekpack-demo">
+        <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/snekpack-demo" /></a>
     <a href="https://github.com/cthoyt/snekpack-demo/blob/main/LICENSE">
-        <img alt="PyPI - License" src="https://img.shields.io/pypi/l/snekpack_demo" /></a>
+        <img alt="PyPI - License" src="https://img.shields.io/pypi/l/snekpack-demo" /></a>
     <a href='https://snekpack_demo.readthedocs.io/en/latest/?badge=latest'>
         <img src='https://readthedocs.org/projects/snekpack_demo/badge/?version=latest' alt='Documentation Status' /></a>
     <a href="https://codecov.io/gh/cthoyt/snekpack-demo/branch/main">
@@ -26,10 +26,10 @@
     <a href="https://github.com/astral-sh/ruff">
         <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff" style="max-width:100%;"></a>
     <a href="https://github.com/cthoyt/snekpack-demo/blob/main/.github/CODE_OF_CONDUCT.md">
-        <img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg" alt="Contributor Covenant"/></a>
+        <img src="https://img.shields.io/badge/Contributor%20Covenant-3.0-4baaaa.svg" alt="Contributor Covenant"/></a>
     <!-- uncomment if you archive on zenodo
-    <a href="https://zenodo.org/badge/latestdoi/XXXXXX">
-        <img src="https://zenodo.org/badge/XXXXXX.svg" alt="DOI"></a>
+    <a href="https://doi.org/10.5281/zenodo.XXXXXX">
+        <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXX.svg" alt="DOI"></a>
     -->
 </p>
 
@@ -45,11 +45,11 @@ template.
 
 ### Command Line Interface
 
-The `snekpack_demo` command line tool is automatically installed. It can be used
+The `snekpack-demo` command line tool is automatically installed. It can be used
 from the console with the `--help` flag to show all subcommands:
 
 ```console
-$ snekpack_demo --help
+$ snekpack-demo --help
 ```
 
 > TODO show the most useful thing the CLI does! The CLI will have documentation
@@ -59,16 +59,16 @@ $ snekpack_demo --help
 
 <!-- Uncomment this section after your first ``tox -e finish``
 The most recent release can be installed from
-[PyPI](https://pypi.org/project/snekpack_demo/) with uv:
+[PyPI](https://pypi.org/project/snekpack-demo/) with uv:
 
 ```console
-$ uv pip install snekpack_demo
+$ uv pip install snekpack-demo
 ```
 
 or with pip:
 
 ```console
-$ python3 -m pip install snekpack_demo
+$ python3 -m pip install snekpack-demo
 ```
 -->
 
@@ -88,7 +88,7 @@ $ python3 -m pip install git+https://github.com/cthoyt/snekpack-demo.git
 
 Contributions, whether filing an issue, making a pull request, or forking, are
 appreciated. See
-[CONTRIBUTING.md](https://github.com/cthoyt/snekpack-demo/blob/master/.github/CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/cthoyt/snekpack-demo/blob/main/.github/CONTRIBUTING.md)
 for more information on getting involved.
 
 ## 👋 Attribution
@@ -155,20 +155,6 @@ Alternatively, install using pip:
 $ python3 -m pip install -e .
 ```
 
-### Updating Package Boilerplate
-
-This project uses `cruft` to keep boilerplate (i.e., configuration, contribution
-guidelines, documentation configuration) up-to-date with the upstream
-cookiecutter package. Install cruft with either `uv tool install cruft` or
-`python3 -m pip install cruft` then run:
-
-```console
-$ cruft update
-```
-
-More info on Cruft's update command is available
-[here](https://github.com/cruft/cruft?tab=readme-ov-file#updating-a-project).
-
 ### 🥼 Testing
 
 After cloning the repository and installing `tox` with
@@ -206,7 +192,20 @@ only that Sphinx can build the documentation in an isolated environment (i.e.,
 with `tox -e docs-test`) but also that
 [ReadTheDocs can build it too](https://docs.readthedocs.io/en/stable/pull-requests.html).
 
+</details>
+
+## 🧑‍💻 For Maintainers
+
+<details>
+  <summary>See maintainer instructions</summary>
+
+### Initial Configuration
+
 #### Configuring ReadTheDocs
+
+[ReadTheDocs](https://readthedocs.org) is an external documentation hosting
+service that integrates with GitHub's CI/CD. Do the following for each
+repository:
 
 1. Log in to ReadTheDocs with your GitHub account to install the integration at
    https://readthedocs.org/accounts/login/?next=/dashboard/
@@ -216,12 +215,10 @@ with `tox -e docs-test`) but also that
    (i.e., with spaces and capital letters)
 4. Click next, and you're good to go!
 
-### 📦 Making a Release
-
-#### Configuring Zenodo
+#### Configuring Archival on Zenodo
 
 [Zenodo](https://zenodo.org) is a long-term archival system that assigns a DOI
-to each release of your package.
+to each release of your package. Do the following for each repository:
 
 1. Log in to Zenodo via GitHub with this link:
    https://zenodo.org/oauth/login/github/?next=%2F. This brings you to a page
@@ -241,10 +238,10 @@ see the DOI for the release and link to the Zenodo record for it.
 
 #### Registering with the Python Package Index (PyPI)
 
-You only have to do the following steps once.
+The [Python Package Index (PyPI)](https://pypi.org) hosts packages so they can
+be easily installed with `pip`, `uv`, and equivalent tools.
 
-1. Register for an account on the
-   [Python Package Index (PyPI)](https://pypi.org/account/register)
+1. Register for an account [here](https://pypi.org/account/register)
 2. Navigate to https://pypi.org/manage/account and make sure you have verified
    your email address. A verification email might not have been sent by default,
    so you might have to click the "options" dropdown next to your address to get
@@ -255,9 +252,11 @@ You only have to do the following steps once.
    2-factor authentication
 4. Issue an API token from https://pypi.org/manage/account/token
 
+This only needs to be done once per developer.
+
 #### Configuring your machine's connection to PyPI
 
-You have to do the following steps once per machine.
+This needs to be done once per machine.
 
 ```console
 $ uv tool install keyring
@@ -266,6 +265,8 @@ $ keyring set https://test.pypi.org/legacy/ __token__
 ```
 
 Note that this deprecates previous workflows using `.pypirc`.
+
+### 📦 Making a Release
 
 #### Uploading to PyPI
 
@@ -280,7 +281,7 @@ $ tox -e finish
 This script does the following:
 
 1. Uses [bump-my-version](https://github.com/callowayproject/bump-my-version) to
-   switch the version number in the `pyproject.toml`, `CITATION.cff`,
+   switch the version number in the `pyproject.toml`,
    `src/snekpack_demo/version.py`, and
    [`docs/source/conf.py`](docs/source/conf.py) to not have the `-dev` suffix
 2. Packages the code in both a tar archive and a wheel using
@@ -303,5 +304,19 @@ This script does the following:
 4. Click the big green "Publish Release" button
 
 This will trigger Zenodo to assign a DOI to your release as well.
+
+### Updating Package Boilerplate
+
+This project uses `cruft` to keep boilerplate (i.e., configuration, contribution
+guidelines, documentation configuration) up-to-date with the upstream
+cookiecutter package. Install cruft with either `uv tool install cruft` or
+`python3 -m pip install cruft` then run:
+
+```console
+$ cruft update
+```
+
+More info on Cruft's update command is available
+[here](https://github.com/cruft/cruft?tab=readme-ov-file#updating-a-project).
 
 </details>

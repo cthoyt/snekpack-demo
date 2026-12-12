@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/cthoyt/cookiecutter-snekpack",
-  "commit": "9bad1ea3f001d8630c8a6e54fffc7d8d0f3e7b42",
+  "commit": "0dc599179ba28716ec838b0c175137a85530ec1f",
   "checkout": null,
   "context": {
     "cookiecutter": {
@@ -13,8 +13,11 @@
       "github_organization_name": "cthoyt",
       "github_repository_name": "snekpack-demo",
       "command_line_interface": true,
+      "pre_commit": false,
       "gitlab": false,
       "runner": "tox",
+      "capitulate_to_generative_ai": false,
+      "citation_file": false,
       "__not_charlie": "",
       "__runner": "tox -e",
       "__runner_uv": "--with tox-uv tox -e",
@@ -23,8 +26,9 @@
       "__runner_install_pip": "python3 -m pip install tox tox-uv",
       "__runner_tests": "py",
       "__gh_slug": "cthoyt/snekpack-demo",
+      "__package_name_dashed": "snekpack-demo",
       "_template": "https://github.com/cthoyt/cookiecutter-snekpack",
-      "_commit": "9bad1ea3f001d8630c8a6e54fffc7d8d0f3e7b42"
+      "_commit": "0dc599179ba28716ec838b0c175137a85530ec1f"
     }
   },
   "directory": null

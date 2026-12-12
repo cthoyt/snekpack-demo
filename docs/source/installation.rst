@@ -2,17 +2,17 @@ Installation
 ============
 
 The most recent release can be installed from `PyPI
-<https://pypi.org/project/snekpack_demo>`_ with uv:
+<https://pypi.org/project/snekpack-demo>`_ with uv:
 
 .. code-block:: console
 
-    $ uv pip install snekpack_demo
+    $ uv pip install snekpack-demo
 
 or with pip:
 
 .. code-block:: console
 
-    $ python3 -m pip install snekpack_demo
+    $ python3 -m pip install snekpack-demo
 
 Installing from git
 -------------------

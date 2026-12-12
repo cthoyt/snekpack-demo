@@ -1,5 +1,4 @@
 Usage
 =====
 
-.. automodule:: snekpack_demo.api
-    :members:
+.. automodapi:: snekpack_demo.api

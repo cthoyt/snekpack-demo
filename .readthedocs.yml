@@ -11,11 +11,11 @@ sphinx:
 
 # Set the version of Python and other tools you might need
 build:
-  os: ubuntu-22.04
+  os: ubuntu-26.04
   apt_packages:
     - graphviz
   tools:
-    python: "3.12"
+    python: "3.14"
 
   # adapted from uv recipe at https://docs.readthedocs.io/en/stable/build-customization.html#install-dependencies-with-uv
   # and comment at https://github.com/readthedocs/readthedocs.org/issues/11289#issuecomment-2103832834
@@ -24,5 +24,5 @@ build:
     - asdf install uv latest
     - asdf global uv latest
     - uv venv $READTHEDOCS_VIRTUALENV_PATH
-    - VIRTUAL_ENV=$READTHEDOCS_VIRTUALENV_PATH uv pip install --group docs .
+    - VIRTUAL_ENV=$READTHEDOCS_VIRTUALENV_PATH uv pip install --all-extras --group docs .
     - python -m sphinx -T -b html -d docs/_build/doctrees -D language=en docs/source $READTHEDOCS_OUTPUT/html

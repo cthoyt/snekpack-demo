@@ -2,6 +2,10 @@
 
 Contributions to this repository are welcomed and encouraged.
 
+## Generative AI Policy
+
+See [AI_POLICY](AI_POLICY.md).
+
 ## Code Contribution
 
 This project uses the [GitHub Flow](https://guides.github.com/introduction/flow)
@@ -53,6 +57,22 @@ integration service. Passing all of them is required for accepting a
 contribution. If you're unsure how to address the feedback from one of these
 tools, please say so either in the description of your pull request or in a
 comment, and we will help you.
+
+### Pre-commit
+
+You can optionally use [pre-commit](https://pre-commit.com) to automate running
+key code quality checks on each commit. Enable it with:
+
+```console
+$ uvx pre-commit install
+```
+
+Or using `pip`:
+
+```console
+$ pip install pre-commit
+$ pre-commit install
+```
 
 ### Logging
 
